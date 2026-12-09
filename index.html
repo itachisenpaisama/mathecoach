@@ -1,967 +1,207 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mathe-Nachhilfe & Didaktisches Coaching Dietzenbach & Online | Farid Häder</title>
-  <meta name="description" content="Geduldige, individuelle 1-zu-1 Mathe-Nachhilfe & MINT-Coaching in Dietzenbach, Rödermark & Online. Mittelstufe, Oberstufe & Abitur. Kognitive Lernmethoden (Active Recall), 90 Min. Tiefenzeit, 0 Vertragsbindung.">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="author" content="Farid Häder">
-  <link rel="canonical" href="https://itachisenpaisama.github.io/mathecoach/">
-
-  <!-- Open Graph / Social Media Preview -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="de_DE">
-  <meta property="og:title" content="Mathe-Nachhilfe Dietzenbach & Online | 1-zu-1 Coaching | Farid Häder">
-  <meta property="og:description" content="Geduldige 1-zu-1 Mathe-Nachhilfe & Coaching in Dietzenbach & Online. Klassen 7-13 & Abitur. Verstehen statt stures Auswendiglernen. Volle 90 Min., keine Vertragsbindung.">
-  <meta property="og:url" content="https://itachisenpaisama.github.io/mathecoach/">
-  <meta property="og:site_name" content="MatheCoach Farid Häder">
-
-  <!-- Local SEO Signals (Dietzenbach & Rhein-Main) -->
-  <meta name="geo.region" content="DE-HE">
-  <meta name="geo.placename" content="Dietzenbach">
-  <meta name="geo.position" content="50.0089;8.7844">
-  <meta name="ICBM" content="50.0089, 8.7844">
-
-  <!-- Typography: Plus Jakarta Sans & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- KaTeX for authentic mathematical rendering -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
-
-  <!-- Main Design Stylesheet -->
-  <link rel="stylesheet" href="style.css">
-
-  <!-- Schema.org JSON-LD (Search Rich Snippets) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": ["LocalBusiness", "EducationalOrganization"],
-        "@id": "https://itachisenpaisama.github.io/mathecoach/#business",
-        "name": "MatheCoach Farid Häder",
-        "url": "https://itachisenpaisama.github.io/mathecoach/",
-        "description": "Individuelle 1-zu-1 Mathe-Nachhilfe und didaktisches Coaching für Mittelstufe, Oberstufe und Abiturvorbereitung in Dietzenbach und online.",
-        "telephone": "+49123456789",
-        "email": "kontakt@farid-haeder.de",
-        "priceRange": "60€ - 75€ pro 90 Minuten",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Dietzenbach",
-          "postalCode": "63128",
-          "addressRegion": "Hessen",
-          "addressCountry": "DE"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 50.0089,
-          "longitude": 8.7844
-        },
-        "areaServed": [
-          { "@type": "City", "name": "Dietzenbach" },
-          { "@type": "City", "name": "Rödermark" },
-          { "@type": "City", "name": "Dreieich" },
-          { "@type": "City", "name": "Offenbach am Main" },
-          { "@type": "City", "name": "Frankfurt am Main" },
-          { "@type": "Country", "name": "Deutschland (Online)" }
-        ],
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "5.0",
-          "reviewCount": "24"
-        }
-      },
-      {
-        "@type": "Person",
-        "@id": "https://itachisenpaisama.github.io/mathecoach/#person",
-        "name": "Farid Häder",
-        "jobTitle": "Mathematik- & Didaktik-Coach",
-        "description": "Mathematik-Tutor & MINT-Coach mit Abitur im Mathe/Physik-LK, Nanostrukturtechnik/E-Technik Studium, Mitglied bei Mensa in Deutschland e.V. und Bestnoten bei der Schülerhilfe."
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://itachisenpaisama.github.io/mathecoach/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Für welche Klassenstufen und Fächer bietest du Coaching an?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Mein Fokus liegt zu 100% auf Mathematik. Ich begleite Schüler der Mittelstufe (Klassen 7 bis 10), der gymnasialen Oberstufe sowie Fachoberschulen und bereite gezielt auf die Abiturprüfungen vor."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Warum dauern die Einheiten 90 Minuten und nicht 45 Minuten?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "In 45 Minuten ist man gerade erst im Thema angekommen. 90 Minuten geben uns die nötige Ruhe, um ohne Hektik anzukommen, Fragen ausführlich zu klären, alte Grundlagenlücken zu schließen und Aufgaben selbstständig einzuüben."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Gibt es Mindestlaufzeiten oder monatliche Knebelverträge?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Nein, keine Knebelverträge. Wir arbeiten auf Vertrauensbasis von Termin zu Termin, völlig flexibel anpassbar."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Wie läuft der Online-Unterricht ab?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Über eine Videoverbindung und ein interaktives digitales Notizblatt (z. B. via iPad mit Stift), auf dem wir zeitgleich rechnen und skizzieren – genau wie am echten Schreibtisch."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathe Nachhilfe in Rödermark | Farid Häder</title>
+<meta name="description" content="Mathe Nachhilfe in Rödermark für Klasse 7 bis 13 und Abitur. 1 zu 1, 90 Minuten, ohne Vertrag. Kennenlernen anfragen.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://itachisenpaisama.github.io/mathecoach/">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Mathe Nachhilfe Rödermark Farid Häder",
+  "description": "Mathe Nachhilfe in Rödermark, 1 zu 1, 90 Minuten pro Stunde, ohne Vertrag.",
+  "url": "https://itachisenpaisama.github.io/mathecoach/",
+  "telephone": "+491627115737",
+  "priceRange": "ab 30 Euro",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Talstraße 31",
+    "postalCode": "63322",
+    "addressLocality": "Rödermark",
+    "addressCountry": "DE"
+  },
+  "areaServed": ["Rödermark", "Dietzenbach", "Offenbach"],
+  "sameAs": ["https://wa.me/491627115737"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Warum 90 Minuten und nicht 45 Minuten?", "acceptedAnswer": {"@type": "Answer", "text": "In 90 Minuten kommen wir wirklich in ein Thema rein. Wir rechnen, wir sprechen über Fehler und wir üben, bis es sitzt."}},
+    {"@type": "Question", "name": "Gibt es Verträge oder Mindestlaufzeiten?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Du buchst Stunde für Stunde. Es gibt keine Anmeldegebühr und keinen Vertrag."}},
+    {"@type": "Question", "name": "Wie läuft der Unterricht online?", "acceptedAnswer": {"@type": "Answer", "text": "Wir treffen uns per Video. Du teilst deinen Bildschirm oder wir arbeiten auf einem gemeinsamen Notizblatt."}},
+    {"@type": "Question", "name": "Wie läuft das Kennenlernen in 15 Minuten?", "acceptedAnswer": {"@type": "Answer", "text": "Wir sprechen kurz über Mathe, über Ziele und über offene Fragen. Danach entscheidest du in Ruhe, ob wir weitermachen."}},
+    {"@type": "Question", "name": "Für welche Klassen ist die Nachhilfe?", "acceptedAnswer": {"@type": "Answer", "text": "Für Klasse 7 bis 13 und für das Abitur. Mittelstufe, Oberstufe und gezielte Abiturvorbereitung, vor Ort in Rödermark und online."}}
+  ]
+}
+</script>
 </head>
 <body>
-
-  <!-- ==================== SVG SPRITE DEFINITIONS ==================== -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-    <symbol id="icon-check" viewBox="0 0 24 24">
-      <polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-x" viewBox="0 0 24 24">
-      <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-shield" viewBox="0 0 24 24">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-award" viewBox="0 0 24 24">
-      <circle cx="12" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-brain" viewBox="0 0 24 24">
-      <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04zM14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-book" viewBox="0 0 24 24">
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-mail" viewBox="0 0 24 24">
-      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-phone" viewBox="0 0 24 24">
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-lock" viewBox="0 0 24 24">
-      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-download" viewBox="0 0 24 24">
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polyline points="7 10 12 15 17 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
-      <polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
-      <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polyline points="12 5 19 12 12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-menu" viewBox="0 0 24 24">
-      <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-sparkles" viewBox="0 0 24 24">
-      <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-  </svg>
-
-  <!-- ==================== MASTHEAD & NAVIGATION ==================== -->
-  <header class="masthead">
-    <div class="container">
-      <div class="masthead-inner">
-        <a href="#hero" class="masthead-brand" aria-label="Farid Häder Startseite">
-          <div class="brand-monogram">∑</div>
-          <div class="brand-text">
-            <span class="brand-name">Farid Häder</span>
-            <span class="brand-tagline">Mathematik & Didaktik · Dietzenbach</span>
-          </div>
-        </a>
-
-        <nav aria-label="Hauptnavigation">
-          <ul class="nav-links" id="navLinks">
-            <li><a href="#lern-leitfaden">Lern-Leitfaden</a></li>
-            <li><a href="#fuer-wen">Zielgruppen</a></li>
-            <li><a href="#didaktik-einblick">Praxis-Einblick</a></li>
-            <li><a href="#ueber-mich">Über mich</a></li>
-            <li><a href="#honorar">Honorar</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#kontakt">Kontakt</a></li>
-          </ul>
-        </nav>
-
-        <div class="masthead-actions">
-          <button class="btn btn-outline btn-sm" id="navLoginBtn" type="button">
-            <svg class="icon" style="width: 14px; height: 14px;"><use href="#icon-lock"/></svg> Login
-          </button>
-          <div class="lang-switch" role="group" aria-label="Sprache wählen">
-            <button class="lang-btn active" id="langDeBtn" type="button">DE</button>
-            <button class="lang-btn" id="langEnBtn" type="button">EN</button>
-          </div>
-          <a href="#kontakt" class="btn btn-primary btn-sm" id="navCtaBtn">15 Min. Kennenlernen</a>
-          <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">
-            <svg class="icon"><use href="#icon-menu"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- ==================== HERO SECTION: TECH BENTO & DUAL AUDIENCE ==================== -->
-    <section class="section hero-section" id="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <!-- Left Column: Copy & Dual Audience Toggle -->
-          <div class="hero-copy">
-            <div class="hero-badge-wrap">
-              <span class="tech-badge">
-                <span class="tech-badge-dot"></span> Schuljahr 2026/27 · 1-zu-1 Plätze in Dietzenbach & Online
-              </span>
-            </div>
-
-            <h1 class="hero-title">
-              Mathematik ist kein Talentwettbewerb. Es ist eine <em>logische Sprache</em>, die jeder lernen kann.
-            </h1>
-
-            <!-- DUAL AUDIENCE TOGGLE (ELTERN / SCHÜLER) -->
-            <div class="audience-switcher-wrap" role="tablist" aria-label="Zielgruppen-Perspektive wählen">
-              <button class="audience-btn active" id="audElternBtn" role="tab" aria-selected="true" type="button">
-                👨‍👩‍👧 Für Eltern
-              </button>
-              <button class="audience-btn" id="audSchuelerBtn" role="tab" aria-selected="false" type="button">
-                🎓 Für Schüler
-              </button>
-            </div>
-
-            <!-- Audience Content: Eltern -->
-            <div class="audience-pane active" id="paneEltern">
-              <p class="hero-lead">
-                <strong>Schluss mit Hausaufgabenstreit und Notenpanik:</strong> Wir schließen alte Grundlagenlücken von Grund auf, nehmen den Leistungsdruck aus dem Familienalltag und schaffen verlässliche Notensicherheit. Volle 90 Minuten ungeteilte Tiefenzeit, flexible Termine und 0 Vertragsbindung.
-              </p>
-            </div>
-
-            <!-- Audience Content: Schüler -->
-            <div class="audience-pane" id="paneSchueler">
-              <p class="hero-lead">
-                <strong>Verstehen statt stures Formel-Pauken:</strong> Auf Augenhöhe, in deinem Tempo und ohne dumme Fragen. Wir knacken Mathe gemeinsam wie ein logisches Rätselspiel, damit du vor Klassenarbeiten und Klausuren entspannt bleibst und weißt, wie du jede Aufgabe meisterst.
-              </p>
-            </div>
-
-            <div class="hero-ctas">
-              <a href="#kontakt" class="btn btn-primary btn-lg">
-                15 Min. unverbindlich anfragen
-              </a>
-              <a href="https://wa.me/49123456789?text=Hallo%20Farid,%20ich%20interessiere%20mich%20f%C3%BCr%20deine%201-zu-1%20Mathe-Nachhilfe." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
-                <svg class="icon"><use href="#icon-whatsapp"/></svg> Direkt per WhatsApp
-              </a>
-            </div>
-
-            <!-- Key Metric Strip -->
-            <div class="hero-attributes">
-              <div class="attribute-item">
-                <span class="attribute-value">90 Minuten</span>
-                <span class="attribute-label">Tiefenzeit für echtes Verstehen ohne Hektik</span>
-              </div>
-              <div class="attribute-item">
-                <span class="attribute-value">1-zu-1</span>
-                <span class="attribute-label">Voller Fokus ohne ablenkende Kleingruppen</span>
-              </div>
-              <div class="attribute-item">
-                <span class="attribute-value">0 Bindung</span>
-                <span class="attribute-label">Fair auf Vertrauensbasis von Termin zu Termin</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Column: Interactive Didactic Blackboard -->
-          <div class="didactic-notepad" id="didaktik-einblick">
-            <div class="notepad-header">
-              <div class="notepad-title">
-                <svg class="icon" style="color: var(--accent-cyan);"><use href="#icon-book"/></svg>
-                Didaktisches Notizblatt
-              </div>
-              <span class="notepad-badge">Live-Demonstrator</span>
-            </div>
-
-            <div class="notepad-tabs" role="tablist">
-              <button class="notepad-tab active" data-topic="kurvendiskussion" role="tab">Kurvendiskussion</button>
-              <button class="notepad-tab" data-topic="bruchrechnen" role="tab">Bruchrechnen</button>
-              <button class="notepad-tab" data-topic="vektoren" role="tab">Vektorgeometrie</button>
-            </div>
-
-            <div class="chalkboard-canvas">
-              <div class="chalk-topic-tag" id="chalkTopicTag">Analysis · Klassen 11–13 & Abitur</div>
-              <div class="chalk-problem-statement" id="chalkProblem">
-                Kurvendiskussion: Extremstellen finden ohne Formelpanik
-              </div>
-
-              <div class="chalk-step-container" id="chalkStepContainer">
-                <!-- Dynamically rendered via script.js -->
-              </div>
-
-              <div class="chalk-aha-box">
-                <div class="chalk-aha-icon">✦</div>
-                <div id="chalkAhaText">
-                  Ergebnis: Keine sture Formelauswendiglernerei, sondern ein klares Bild im Kopf. Die Schüler verstehen sofort das WARUM dahinter.
-                </div>
-              </div>
-            </div>
-
-            <div class="notepad-footer">
-              <span>Methodik: Verstehen statt Auswendiglernen</span>
-              <span>100% Einzelförderung</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TRUST & CREDENTIALS STRIP ==================== -->
-    <section class="trust-bar" aria-label="Qualifikationen & Nachweise">
-      <div class="container">
-        <div class="trust-bar-grid">
-          <a href="Dokumente/Abiturzeugnis.pdf" target="_blank" rel="noopener noreferrer" class="trust-item" title="Abiturzeugnis ansehen">
-            <div class="trust-item-icon"><svg class="icon"><use href="#icon-award"/></svg></div>
-            <div class="trust-item-content">
-              <h4>Abitur Mathe & Physik LK</h4>
-              <p>Starker MINT-Schwerpunkt · PDF ↗</p>
-            </div>
-          </a>
-
-          <div class="trust-item" style="cursor: default;">
-            <div class="trust-item-icon"><svg class="icon"><use href="#icon-brain"/></svg></div>
-            <div class="trust-item-content">
-              <h4>MINT-Universitätsstudium</h4>
-              <p>Nanostrukturtechnik & E-Technik</p>
-            </div>
-          </div>
-
-          <a href="Dokumente/Zwischenzeugnis.pdf" target="_blank" rel="noopener noreferrer" class="trust-item" title="Schülerhilfe Zeugnis ansehen">
-            <div class="trust-item-icon"><svg class="icon"><use href="#icon-book"/></svg></div>
-            <div class="trust-item-content">
-              <h4>Praxis Schülerhilfe</h4>
-              <p>Bestnoten im Zeugnis · PDF ↗</p>
-            </div>
-          </a>
-
-          <a href="Dokumente/Mensa.pdf" target="_blank" rel="noopener noreferrer" class="trust-item" title="Mensa Urkunde ansehen">
-            <div class="trust-item-icon"><svg class="icon"><use href="#icon-shield"/></svg></div>
-            <div class="trust-item-content">
-              <h4>Mensa e.V. Mitglied</h4>
-              <p>Top 2% IQ-Nachweis · PDF ↗</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== NEW SECTION: INTERAKTIVER LERN-LEITFADEN ==================== -->
-    <section class="section guide-section" id="lern-leitfaden">
-      <div class="container">
-        <div class="section-header">
-          <span class="tech-badge tech-badge-emerald">
-            <span class="tech-badge-dot"></span> Kognitionspsychologie & Didaktik
-          </span>
-          <h2>Wie man richtig lernt: Die 5 Gesetze effektiven Lernens</h2>
-          <p class="lead-text">
-            Warum 90% der Schüler falsch für Mathe lernen – und wie man mit dem richtigen kognitiven System mit halbem Zeitaufwand dauerhafte Notenerfolge erzielt.
-          </p>
-        </div>
-
-        <div class="guide-bento-grid">
-          <!-- Card 1: Active Recall (Large Bento) -->
-          <div class="bento-card guide-card-active-recall">
-            <div class="bento-glow-spot"></div>
-            <div class="bento-header">
-              <span class="tech-badge">01 // KOGNITION</span>
-              <div class="bento-icon"><svg class="icon"><use href="#icon-brain"/></svg></div>
-            </div>
-            <h3 class="bento-title">Active Recall: Stift & Papier schlägt passives Zusehen</h3>
-            <p class="bento-desc">
-              Mathe lernt man niemals durch passives Zuschauen im Unterricht oder Bingen von YouTube-Erklärvideos. Das Gehirn verknüpft Synapsen erst dann, wenn es ohne Musterlösung selbständig nach dem nächsten logischen Schritt suchen muss.
-            </p>
-            <div class="bento-aha" style="background: rgba(14, 165, 233, 0.1); border: 1px solid rgba(14, 165, 233, 0.25); border-radius: 8px; padding: 0.85rem; font-size: 0.875rem; color: #7DD3FC;">
-              <strong>Didaktik-Regel:</strong> Nach 5 Minuten Erklärung sofort Stift in die Hand und eine eigene Aufgabe rechnen lassen. Selber machen verankert Wissen um 300% tiefer.
-            </div>
-          </div>
-
-          <!-- Card 2: Spaced Repetition -->
-          <div class="bento-card guide-card-spaced-rep">
-            <div class="bento-header">
-              <span class="tech-badge tech-badge-amber">02 // RHYTHMUS</span>
-              <div class="bento-icon bento-icon-amber"><svg class="icon"><use href="#icon-sparkles"/></svg></div>
-            </div>
-            <h3 class="bento-title">Spaced Repetition: 25 Minuten täglich schlägt 6 Stunden Panik</h3>
-            <p class="bento-desc">
-              Wer am Vorabend der Klausur 6 Stunden durchpaukt, leert das Kurzzeitgedächtnis bei Prüfungsantritt. Tägliche 25 Minuten fokussiertes Üben verankern mathematische Schemata dauerhaft im Langzeitgedächtnis.
-            </p>
-          </div>
-
-          <!-- Card 3: Konsolidierungs-Schutz -->
-          <div class="bento-card guide-card-consolidation">
-            <div class="bento-header">
-              <span class="tech-badge">03 // HIPPOCAMPUS</span>
-              <div class="bento-icon"><svg class="icon"><use href="#icon-shield"/></svg></div>
-            </div>
-            <h3 class="bento-title">Der Konsolidierungs-Schutz: Kein Handy nach dem Lernen</h3>
-            <p class="bento-desc">
-              Wer direkt nach einer Lerneinheit auf TikTok, Instagram oder Shorts geht, überschreibt die frischen Synapsen im Hippocampus. <strong>Faustregel:</strong> Nach dem Lernen mindestens 30–45 Minuten reizarm verbringen (Spaziergang, Sport, Lesen oder direkt Schlafen).
-            </p>
-          </div>
-
-          <!-- Card 4: Die Macht des Schlafs -->
-          <div class="bento-card guide-card-sleep">
-            <div class="bento-header">
-              <span class="tech-badge tech-badge-emerald">04 // NEUROLOGIE</span>
-              <div class="bento-icon bento-icon-emerald"><svg class="icon"><use href="#icon-book"/></svg></div>
-            </div>
-            <h3 class="bento-title">Die biophysikalische Macht des Schlafs</h3>
-            <p class="bento-desc">
-              Neuronale Verknüpfungen und mathematische Abstraktionen werden ausschließlich im Slow-Wave- und REM-Schlaf physikalisch ins Langzeitgedächtnis übertragen. Schlafentzug vor einer Mathearbeit senkt die Rechenleistung um bis zu 40%.
-            </p>
-          </div>
-
-          <!-- Card 5: Fehler als Diagnosedaten -->
-          <div class="bento-card guide-card-errors">
-            <div class="bento-header">
-              <span class="tech-badge">05 // ANALYSE</span>
-              <div class="bento-icon"><svg class="icon"><use href="#icon-award"/></svg></div>
-            </div>
-            <h3 class="bento-title">Fehler sind wertvolle Diagnosedaten</h3>
-            <p class="bento-desc">
-              Mathematik baut wie ein Turm auf: Ein Fehler in der 11. Klasse liegt fast immer an einer unentdeckten Lücke der 7. oder 8. Klasse (z. B. Bruchrechnen oder Vorzeichenregeln). Wir bestrafen Fehler nicht, sondern nutzen sie als Röntgenbild.
-            </p>
-          </div>
-
-          <!-- Download / Print Action Banner -->
-          <div class="guide-download-banner">
-            <div class="guide-download-content">
-              <h3>Druckfertiges Cheatsheet für den Schreibtisch</h3>
-              <p>Alle 5 Kognitionsgesetze, Zeitpläne und Lerntipps übersichtlich als druckbares Infoblatt für Eltern und Schüler.</p>
-            </div>
-            <button class="btn btn-primary btn-lg" onclick="window.print()" type="button">
-              <svg class="icon"><use href="#icon-download"/></svg> Infoblatt drucken / als PDF speichern
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== DUAL AUDIENCE DEEP DIVE ==================== -->
-    <section class="section section-alt" id="fuer-wen">
-      <div class="container">
-        <div class="section-header">
-          <span class="tech-badge">Dualer Ansatz</span>
-          <h2>Gezielte Unterstützung für beide Seiten</h2>
-          <p class="lead-text">
-            Erfolgreiche Förderung funktioniert nur, wenn sich Eltern entlastet fühlen und Schüler gerne mitarbeiten.
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <!-- Für Eltern -->
-          <div class="bento-card bento-col-6">
-            <div class="bento-header">
-              <span class="tech-badge tech-badge-emerald">FÜR ELTERN</span>
-              <div class="bento-icon bento-icon-emerald">👨‍👩‍👧</div>
-            </div>
-            <h3 class="bento-title">Entlastung vom täglichen Hausaufgabenstreit</h3>
-            <p class="bento-desc">
-              Als Eltern sind Sie für Liebe, Halt und Erziehung da – nicht als Ersatz-Mathelehrer am Abendessentisch. Wenn Mathe jedes Mal in Frust, Tränen oder Streit endet, leidet die gesamte Familienharmonie.
-            </p>
-            <ul class="comparison-list" style="margin-top: 1rem;">
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> <strong>Volle 90 Minuten Tiefenzeit:</strong> Keine Hektik, Zeit für gründliche Fragen und echtes Verstehen.</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> <strong>0 Knebelverträge:</strong> Flexible Abrechnung von Termin zu Termin, keine 6-Monats-Fallen.</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> <strong>Transparentes Feedback:</strong> Sie wissen nach jeder Stunde genau, was gelernt wurde und wo Ihr Kind steht.</li>
-            </ul>
-          </div>
-
-          <!-- Für Schüler -->
-          <div class="bento-card bento-col-6">
-            <div class="bento-header">
-              <span class="tech-badge tech-badge-cyan">FÜR SCHÜLER</span>
-              <div class="bento-icon">🎓</div>
-            </div>
-            <h3 class="bento-title">Ein Safe Space ohne Beschämung und Druck</h3>
-            <p class="bento-desc">
-              In der Schule gehen viele Schüler unter, weil man sich vor der Klasse schämt zu fragen. Bei mir gibt es keine dummen Fragen. Wir gehen so weit zurück, bis der Knoten platzt – du bestimmst das Tempo.
-            </p>
-            <ul class="comparison-list" style="margin-top: 1rem;">
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> <strong>Auf Augenhöhe:</strong> Kein gestresster Pauker, sondern ein Mentor, der dir Mathe logisch und bildhaft erklärt.</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> <strong>Prüfungssicherheit:</strong> Wir üben echte Altklausuren und Aufgaben, damit du vor Arbeiten absolut ruhig bleibst.</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> <strong>WhatsApp-Joker:</strong> Bei dringenden Fragen vor Klausuren erreichst du mich direkt.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PERSONAL STORY („MEIN WEG“) ==================== -->
-    <section class="section" id="ueber-mich">
-      <div class="container">
-        <div class="story-grid">
-          <div>
-            <span class="tech-badge">Über Mich</span>
-            <h2>Mein Weg: Warum ich weiß, wie sich das Schulsystem anfühlt</h2>
-            <p class="lead-text">
-              Ich kenne beide Seiten der Medaille: Den Frust, im starren Schulsystem nicht verstanden zu werden, und die Faszination, wenn man lernt, wie das eigene Gehirn funktioniert.
-            </p>
-            <p>
-              In meiner eigenen Schulzeit galt ich lange Zeit als verträumt und unkonzentriert. Erst als ich eigene visuelle Strukturierungs- und Lernmethoden entwickelte, platzen die Noten auf Bestniveau. Heute nutze ich genau dieses Wissen, um Schüler da abzuholen, wo standardisierte Lehrpläne versagen.
-            </p>
-            <div style="margin-top: 2rem;">
-              <a href="#kontakt" class="btn btn-primary">15 Min. unverbindlich kennenlernen</a>
-            </div>
-          </div>
-
-          <!-- Timeline -->
-          <div class="story-timeline">
-            <div class="timeline-step">
-              <div class="timeline-marker"></div>
-              <div class="timeline-year">SCHULZEIT & WENDEPUNKT</div>
-              <div class="timeline-title">Kampf im starren System & eigene Didaktik</div>
-              <p class="timeline-text">
-                Mit eigenem unentdeckten ADHS im Schulsystem gekämpft. Entwicklung eigener bildhafter Lernmethoden führte direkt zum Abitur mit Mathe- und Physik-Leistungskurs.
-              </p>
-            </div>
-
-            <div class="timeline-step">
-              <div class="timeline-marker"></div>
-              <div class="timeline-year">UNIVERSITÄT & FORSCHUNG</div>
-              <div class="timeline-title">MINT-Studium Nanostrukturtechnik & E-Technik</div>
-              <p class="timeline-text">
-                Vertiefte mathematische Ausbildung in Höherer Mathematik, Vektoranalysis, Quanten- und Elektrophysik. Hier entstand die Fähigkeit, selbst komplexeste MINT-Themen glasklar zu vermitteln.
-              </p>
-            </div>
-
-            <div class="timeline-step">
-              <div class="timeline-marker"></div>
-              <div class="timeline-year">DIDAKTISCHE PRAXIS</div>
-              <div class="timeline-title">Erfolgreichster Tutor bei der Schülerhilfe</div>
-              <p class="timeline-text">
-                Über Jahre hinweg dutzende Schüler erfolgreich durch Mittlere Reife und Abiturprüfungen begleitet. Bestnoten im Arbeitszeugnis für Geduld und pädagogisches Feingefühl.
-              </p>
-            </div>
-
-            <div class="timeline-step">
-              <div class="timeline-marker"></div>
-              <div class="timeline-year">LOGISCHE SPITZENLEISTUNG</div>
-              <div class="timeline-title">Mitgliedschaft bei Mensa in Deutschland e.V.</div>
-              <p class="timeline-text">
-                Offizieller Nachweis über logisch-analytisches Denkvermögen in den obersten 2% der Bevölkerung (IQ &gt; 130). Fundament für präzise mathematische Didaktik.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== COMPARISON TABLE: KLASSISCH VS. 1-ZU-1 ==================== -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="tech-badge">Direkter Vergleich</span>
-          <h2>Warum 1-zu-1 Didaktik-Coaching den Unterschied macht</h2>
-          <p class="lead-text">
-            Klassische Nachhilfeinstitute setzen auf Massenabfertigung. Bei mir steht die individuelle Denkweise Ihres Kindes im Mittelpunkt.
-          </p>
-        </div>
-
-        <div class="comparison-grid">
-          <!-- Standard -->
-          <div class="comparison-card comparison-card-standard">
-            <h3 style="color: var(--text-muted); margin-bottom: 0.5rem;">Klassische Gruppen-Nachhilfe</h3>
-            <p style="font-size: 0.9rem; color: var(--text-dim);">Typisches Modell großer Franchise-Ketten</p>
-            <ul class="comparison-list">
-              <li><svg class="icon icon-cross"><use href="#icon-x"/></svg> 3 bis 5 Schüler in einem Raum mit verschiedenen Fächern</li>
-              <li><svg class="icon icon-cross"><use href="#icon-x"/></svg> Hektische 45-Minuten-Takte, in denen kaum Fragen geklärt werden</li>
-              <li><svg class="icon icon-cross"><use href="#icon-x"/></svg> Starre 6 bis 12 Monatsverträge mit Kündigungsfristen</li>
-              <li><svg class="icon icon-cross"><use href="#icon-x"/></svg> Oft wechselnde, unausgebildete studentische Hilfskräfte</li>
-            </ul>
-          </div>
-
-          <!-- Premium 1-on-1 -->
-          <div class="comparison-card comparison-card-premium">
-            <div class="comparison-badge">PREMIUM STANDARD</div>
-            <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">Farid Häder 1-zu-1 Didaktik-Coaching</h3>
-            <p style="font-size: 0.9rem; color: var(--accent-cyan);">Maßgeschneidertes MINT-Mentoring</p>
-            <ul class="comparison-list">
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> <strong>100% Einzelförderung:</strong> Die volle Aufmerksamkeit gehört nur Ihrem Kind</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> <strong>Volle 90 Minuten Tiefenzeit:</strong> Ohne Zeitdruck verstehen, rechnen und verankern</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> <strong>0 Vertragsbindung:</strong> Fair von Termin zu Termin, jederzeit anpassbar</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> <strong>Top MINT-Qualifikation:</strong> Nanostrukturtechnik-Studium & Mensa-Mitgliedschaft</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PRICING & TUITION ==================== -->
-    <section class="section" id="honorar">
-      <div class="container">
-        <div class="section-header">
-          <span class="tech-badge tech-badge-emerald">Transparente Konditionen</span>
-          <h2>Einfache, faire Honorare ohne versteckte Kosten</h2>
-          <p class="lead-text">
-            Keine Anmeldegebühr, keine Vertragslaufzeiten. Jede Einheit umfasst volle 90 Minuten.
-          </p>
-        </div>
-
-        <div class="pricing-grid">
-          <!-- Card 1: Mittelstufe -->
-          <div class="pricing-card">
-            <div class="pricing-header">
-              <span class="tech-badge">KLASSEN 7–10</span>
-              <h4>Mittelstufe & Grundlagen</h4>
-              <div class="pricing-price">60 €</div>
-              <div class="pricing-unit">pro 90 Minuten Einheit (40 € / h)</div>
-            </div>
-            <ul class="pricing-features">
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> Bruchrechnen, Terme & Gleichungen</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> Vorbereitung auf MSA & Realschulabschluss</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> Schließen alter Fundamentlücken</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> Inklusive Material & Übungszusammenfassungen</li>
-            </ul>
-            <a href="#kontakt" class="btn btn-secondary btn-block">Anfragen</a>
-          </div>
-
-          <!-- Card 2: Oberstufe (Featured) -->
-          <div class="pricing-card pricing-card-featured">
-            <div class="pricing-header">
-              <span class="tech-badge tech-badge-cyan">KLASSEN 11–13</span>
-              <h4>Oberstufe & Abiturvorbereitung</h4>
-              <div class="pricing-price">70 €</div>
-              <div class="pricing-unit">pro 90 Minuten Einheit (~46 € / h)</div>
-            </div>
-            <ul class="pricing-features">
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> Analysis, Analytische Geometrie, Stochastik</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> Gezieltes Klausur- & Abiturtraining (Hessen)</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> WhatsApp-Notfalljoker vor Prüfungen</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> Didaktisches digitales Whiteboard (PDF Export)</li>
-            </ul>
-            <a href="#kontakt" class="btn btn-primary btn-block">Empfohlen · Anfragen</a>
-          </div>
-
-          <!-- Card 3: Abitur-Intensiv -->
-          <div class="pricing-card">
-            <div class="pricing-header">
-              <span class="tech-badge tech-badge-amber">INTENSIV</span>
-              <h4>Abitur-Crashkurs & Notfallbegleitung</h4>
-              <div class="pricing-price">75 €</div>
-              <div class="pricing-unit">pro 90 Minuten Einheit (50 € / h)</div>
-            </div>
-            <ul class="pricing-features">
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> Tägliche oder mehrwöchige Intensivphasen</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> Altklausuren & Abitur-Aufgabenpool</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> Psychologische Blackout-Prävention</li>
-              <li><svg class="icon icon-tick"><use href="#icon-check"/></svg> Bevorzugte Terminvergabe vor Prüfungsterminen</li>
-            </ul>
-            <a href="#kontakt" class="btn btn-secondary btn-block">Anfragen</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== FAQ ACCORDION ==================== -->
-    <section class="section section-alt" id="faq">
-      <div class="container container-narrow">
-        <div class="section-header">
-          <span class="tech-badge">Häufige Fragen</span>
-          <h2>Alles, was Eltern & Schüler wissen möchten</h2>
-        </div>
-
-        <div class="faq-grid">
-          <div class="faq-entry">
-            <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Warum dauern deine Einheiten 90 Minuten und nicht 45 Minuten?</span>
-              <span class="faq-icon-wrap"><svg class="icon"><use href="#icon-chevron-down"/></svg></span>
-            </button>
-            <div class="faq-body">
-              In 45 Minuten ist man gerade erst im Stoff angekommen. 90 Minuten geben uns die nötige Ruhe, um ohne Hektik anzukommen, Fragen ausführlich zu klären, alte Grundlagenlücken zu schließen und Aufgaben selbstständig einzuüben. Das spart langfristig Stunden an Nachhilfezeit.
-            </div>
-          </div>
-
-          <div class="faq-entry">
-            <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Gibt es Mindestlaufzeiten oder Verträge mit monatlicher Bindung?</span>
-              <span class="faq-icon-wrap"><svg class="icon"><use href="#icon-chevron-down"/></svg></span>
-            </button>
-            <div class="faq-body">
-              Nein, bewusst keine Knebelverträge. Wir arbeiten auf Vertrauensbasis von Termin zu Termin. Wenn Ihr Kind nach ein paar Wochen den Stoff sicher beherrscht, beenden wir das Coaching oder pausieren, bis vor der nächsten Klausur wieder Fragen aufkommen.
-            </div>
-          </div>
-
-          <div class="faq-entry">
-            <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Wie läuft der Online-Unterricht ab?</span>
-              <span class="faq-icon-wrap"><svg class="icon"><use href="#icon-chevron-down"/></svg></span>
-            </button>
-            <div class="faq-body">
-              Über eine Videoverbindung und ein interaktives digitales Notizblatt (z. B. via iPad mit Apple Pencil), auf dem wir zeitgleich rechnen, skizzieren und Aufgaben zerlegen – genau wie an einem echten Schreibtisch. Am Ende jeder Stunde erhält der Schüler alle Aufzeichnungen als fertiges PDF.
-            </div>
-          </div>
-
-          <div class="faq-entry">
-            <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Muss mein Kind ADHS haben, um bei dir zu lernen?</span>
-              <span class="faq-icon-wrap"><svg class="icon"><use href="#icon-chevron-down"/></svg></span>
-            </button>
-            <div class="faq-body">
-              Überhaupt nicht. Meine Didaktik ist für jeden Schüler entwickelt, der Mathe wirklich logisch verstehen möchte. Die Erfahrung mit ADHS hilft mir lediglich dabei, extrem geduldig zu erklären, Reize zu reduzieren und auch bei Denkblockaden oder Prüfungsangst die passenden mentalen Brücken zu bauen.
-            </div>
-          </div>
-
-          <div class="faq-entry">
-            <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Wie läuft das erste 15-Minuten-Kennenlernen ab?</span>
-              <span class="faq-icon-wrap"><svg class="icon"><use href="#icon-chevron-down"/></svg></span>
-            </button>
-            <div class="faq-body">
-              Ganz unverbindlich und kostenfrei: Wir sprechen kurz per Telefon oder Video über die aktuelle Situation, die letzten Noten, die anstehenden Themen und klären, ob die Chemie zwischen uns stimmt.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CONTACT SECTION (WHATSAPP & E-MAIL FIRST) ==================== -->
-    <section class="section" id="kontakt">
-      <div class="container">
-        <div class="contact-grid">
-          <!-- Left: Callout & Channels -->
-          <div class="contact-card-callout">
-            <span class="tech-badge tech-badge-emerald">Direkter Kontakt</span>
-            <h2>15 Min. unverbindliches Kennenlernen</h2>
-            <p class="bento-desc" style="font-size: 1.05rem;">
-              Um meinen Schülern während des Unterrichts 100% ungeteilte Konzentration zu schenken, nehme ich keine spontanen Kaltanrufe von unbekannten Nummern entgegen.
-            </p>
-            <p class="bento-desc" style="color: var(--text-primary); font-weight: 500;">
-              Schreiben Sie mir einfach kurz per WhatsApp oder E-Mail – ich antworte garantiert innerhalb weniger Stunden und wir vereinbaren einen festen Telefontermin!
-            </p>
-
-            <div class="contact-channels">
-              <a href="https://wa.me/49123456789?text=Hallo%20Farid,%20ich%20interessiere%20mich%20f%C3%BCr%20ein%2015-Minuten-Kennenlerngespr%C3%A4ch." target="_blank" rel="noopener noreferrer" class="channel-btn">
-                <div class="channel-icon"><svg class="icon"><use href="#icon-whatsapp"/></svg></div>
-                <div class="channel-info">
-                  <h4>Per WhatsApp schreiben</h4>
-                  <p>Schnellste Antwortzeit · Direktnachricht</p>
-                </div>
-              </a>
-
-              <a href="mailto:kontakt@farid-haeder.de?subject=Anfrage%2015-Minuten-Kennenlernen" class="channel-btn channel-btn-email">
-                <div class="channel-icon"><svg class="icon"><use href="#icon-mail"/></svg></div>
-                <div class="channel-info">
-                  <h4>Per E-Mail kontaktieren</h4>
-                  <p>kontakt@farid-haeder.de</p>
-                </div>
-              </a>
-            </div>
-          </div>
-
-          <!-- Right: Contact Form -->
-          <div class="form-card">
-            <h3 style="margin-bottom: 0.5rem;">Nachricht senden</h3>
-            <p style="font-size: 0.9rem; margin-bottom: 1.5rem;">Füllen Sie kurz die wichtigsten Infos aus – ich melde mich umgehend.</p>
-
-            <form id="contactForm">
-              <div class="form-group">
-                <label class="form-label" for="contactName">Ihr Name / Name des Schülers *</label>
-                <input type="text" id="contactName" class="form-control" placeholder="z. B. Sabine Müller" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="contactInfo">WhatsApp-Nummer oder E-Mail *</label>
-                <input type="text" id="contactInfo" class="form-control" placeholder="z. B. 0170 1234567 oder name@mail.de" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="contactGrade">Klassenstufe & Schulform</label>
-                <input type="text" id="contactGrade" class="form-control" placeholder="z. B. 11. Klasse Gymnasium">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="contactMessage">Aktuelle Themen & Herausforderungen *</label>
-                <textarea id="contactMessage" class="form-control" rows="3" placeholder="z. B. Kurvendiskussion, Grundlagenlücken, anstehende Klausur..." required></textarea>
-              </div>
-
-              <div id="formFeedback" style="display: none; font-size: 0.9rem; margin-bottom: 1rem;"></div>
-
-              <button type="submit" id="submitContactBtn" class="btn btn-primary btn-block btn-lg">
-                Kennenlerngespräch anfragen
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== SITE FOOTER ==================== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <div class="masthead-brand" style="margin-bottom: 1rem;">
-            <div class="brand-monogram">∑</div>
-            <div class="brand-text">
-              <span class="brand-name">Farid Häder</span>
-              <span class="brand-tagline">Mathematik & Didaktik-Coaching</span>
-            </div>
-          </div>
-          <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
-            Geduldiges 1-zu-1 Mathe-Coaching für Mittelstufe, Oberstufe und Abitur. Vor Ort im Raum Dietzenbach, Rödermark, Dreieich, Offenbach, Frankfurt sowie bundesweit online.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Navigation</h4>
-          <ul class="footer-links">
-            <li><a href="#lern-leitfaden">Lern-Leitfaden</a></li>
-            <li><a href="#fuer-wen">Für Eltern & Schüler</a></li>
-            <li><a href="#didaktik-einblick">Praxis-Einblick</a></li>
-            <li><a href="#ueber-mich">Über mich</a></li>
-            <li><a href="#honorar">Honorar</a></li>
-            <li><a href="#faq">FAQ</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Einzugsgebiet</h4>
-          <ul class="footer-links">
-            <li><span>Dietzenbach & Rödermark</span></li>
-            <li><span>Dreieich & Neu-Isenburg</span></li>
-            <li><span>Offenbach am Main</span></li>
-            <li><span>Frankfurt am Main</span></li>
-            <li><span>Online (bundesweit)</span></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Intern & Rechtliches</h4>
-          <ul class="footer-links">
-            <li><a href="#" id="openLoginFooterLink"><svg class="icon" style="width: 13px; height: 13px;"><use href="#icon-lock"/></svg> Dozenten- & Kunden-Login</a></li>
-            <li><a href="admin.html" target="_blank">Admin CRM Portal</a></li>
-            <li><a href="App/Travelcalc/index.html" target="_blank">Travelcalc Fahrtkosten</a></li>
-            <li><a href="#" id="openImpressum">Impressum</a></li>
-            <li><a href="#" id="openDatenschutz">Datenschutz</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <div>© 2026 Farid Häder. Alle Rechte vorbehalten.</div>
-        <div>Entwickelt für echtes mathematisches Verstehen.</div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ==================== LOGIN MODAL (ADMIN & CUSTOMER PORTAL) ==================== -->
-  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-    <div class="modal-container">
-      <div class="modal-header">
-        <h3 id="loginModalTitle" style="font-size: 1.2rem; margin-bottom: 0;">Portal-Login</h3>
-        <button class="modal-close" id="closeLoginModal" aria-label="Schließen">
-          <svg class="icon"><use href="#icon-x"/></svg>
-        </button>
-      </div>
-
-      <div class="modal-tabs">
-        <button class="modal-tab active" id="tabLoginAdmin" type="button">Dozent / Admin</button>
-        <button class="modal-tab" id="tabLoginCustomer" type="button">Schüler / Eltern</button>
-      </div>
-
-      <div class="modal-body">
-        <!-- Tab 1: Dozent / Admin (Farid) -->
-        <div id="loginAdminPane">
-          <p style="font-size: 0.9rem; margin-bottom: 1.25rem;">Zugang zu Schüler-CRM, Unterrichts-Planer und Travelcalc-Fahrtkosten.</p>
-          <form id="adminLoginForm">
-            <div class="form-group">
-              <label class="form-label" for="adminPinInput">Admin-PIN eingeben</label>
-              <input type="password" id="adminPinInput" class="form-control" placeholder="••••" maxlength="8" required style="font-family: var(--font-mono); letter-spacing: 0.2em; font-size: 1.25rem; text-align: center;">
-            </div>
-            <div id="adminLoginFeedback" style="display: none; font-size: 0.85rem; color: #EF4444; margin-bottom: 1rem;"></div>
-            <button type="submit" class="btn btn-primary btn-block">In den Admin-Bereich einloggen</button>
-          </form>
-        </div>
-
-        <!-- Tab 2: Schüler / Eltern -->
-        <div id="loginCustomerPane" style="display: none;">
-          <p style="font-size: 0.9rem; margin-bottom: 1.25rem;">Hier entsteht das Schüler-Portal für Termine, Whiteboard-Mitschriften und Fortschrittsberichte.</p>
-          <div style="background: rgba(14, 165, 233, 0.08); border: 1px solid rgba(14, 165, 233, 0.25); border-radius: var(--radius-md); padding: 1.25rem; font-size: 0.9rem; color: var(--text-secondary);">
-            <strong style="color: var(--accent-cyan); display: block; margin-bottom: 0.25rem;">🔐 Zugang per Einladungscode</strong>
-            Der Zugang zum Schüler-Portal wird nach der ersten Coaching-Stunde persönlich für Sie freigeschaltet.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== LEGAL MODALS (IMPRESSUM & DATENSCHUTZ) ==================== -->
-  <div class="modal-backdrop" id="impressumModal" role="dialog" aria-modal="true">
-    <div class="modal-container" style="max-width: 640px;">
-      <div class="modal-header">
-        <h3>Impressum</h3>
-        <button class="modal-close" data-close-modal aria-label="Schließen"><svg class="icon"><use href="#icon-x"/></svg></button>
-      </div>
-      <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
-        <h4>Angaben gemäß § 5 TMG</h4>
-        <p>
-          <strong>Farid Häder</strong><br>
-          Mathematik- & Didaktik-Coaching<br>
-          63128 Dietzenbach, Hessen<br>
-          Deutschland
-        </p>
-        <h4>Kontakt</h4>
-        <p>
-          E-Mail: kontakt@farid-haeder.de<br>
-          WhatsApp / Tel: +49 123 456789
-        </p>
-        <h4>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h4>
-        <p>Farid Häder, 63128 Dietzenbach</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="datenschutzModal" role="dialog" aria-modal="true">
-    <div class="modal-container" style="max-width: 640px;">
-      <div class="modal-header">
-        <h3>Datenschutzerklärung</h3>
-        <button class="modal-close" data-close-modal aria-label="Schließen"><svg class="icon"><use href="#icon-x"/></svg></button>
-      </div>
-      <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
-        <h4>1. Datenschutz auf einen Blick</h4>
-        <p>Wir erheben und verarbeiten personenbezogene Daten (wie Name, E-Mail-Adresse oder Telefonnummer) nur, wenn Sie uns diese über unser Kontaktformular oder per E-Mail/WhatsApp freiwillig übermitteln.</p>
-        <h4>2. Hosting</h4>
-        <p>Diese Website wird statisch über GitHub Pages (GitHub Inc.) gehostet. Beim Aufruf der Seite werden Server-Log-Dateien verarbeitet.</p>
-        <h4>3. Ihre Rechte</h4>
-        <p>Sie haben jederzeit das Recht auf Auskunft, Berichtigung oder Löschung Ihrer gespeicherten Daten.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Shared DB and Main Interactions -->
-  <script src="shared-db.js"></script>
-  <script src="script.js"></script>
+<header class="site">
+<div class="wrap nav">
+<a class="brand" href="#top">Farid Häder<small>Mathe Nachhilfe Rödermark</small></a>
+<button class="menu-btn" type="button" id="menuBtn" aria-expanded="false">Menü</button>
+<nav class="nav-links" id="navLinks" aria-label="Hauptnavigation">
+<a href="#ablauf">Ablauf</a>
+<a href="#preise">Preise</a>
+<a href="#ueber-mich">Über mich</a>
+<a href="#faq">Fragen</a>
+<a href="#kontakt">Kontakt</a>
+</nav>
+<a class="btn small" href="#kontakt">Kennenlernen anfragen</a>
+</div>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<p class="eyebrow">Einzelunterricht in Mathe</p>
+<h1>Mathe Nachhilfe, die sitzen bleibt.</h1>
+<p class="lede">Einzelunterricht für Klasse 7 bis 13 und für das Abitur. Vor Ort in Rödermark und online. Ruhig erklärt, in deinem Tempo, ohne Vertrag.</p>
+<div class="cta-row">
+<a class="btn" href="#kontakt">Kennenlernen anfragen</a>
+<a class="btn ghost" href="https://wa.me/491627115737">Per WhatsApp schreiben</a>
+</div>
+<p class="note">Kennenlernen in 15 Minuten, kostenlos und unverbindlich. Antwort in der Regel am selben Tag.</p>
+</div>
+</section>
+
+<section id="ablauf" class="reveal">
+<div class="wrap">
+<p class="eyebrow">Ablauf</p>
+<h2>Drei Schritte bis zur ersten Stunde</h2>
+<ol class="steps">
+<li>
+<p class="num">01</p>
+<h3>Kennenlernen</h3>
+<p>15 Minuten per Video oder Telefon. Wir sprechen über Mathe, Ziele und offene Fragen.</p>
+</li>
+<li>
+<p class="num">02</p>
+<h3>Lernplan</h3>
+<p>Wir legen fest, was zuerst dran ist. Klausur, Lücken oder Abitur, in klarer Reihenfolge.</p>
+</li>
+<li>
+<p class="num">03</p>
+<h3>Regelmäßige Stunden</h3>
+<p>90 Minuten, 1 zu 1, in deinem Tempo. Mit Übungen für zu Hause, wenn du willst.</p>
+</li>
+</ol>
+</div>
+</section>
+
+<section id="preise" class="reveal">
+<div class="wrap">
+<p class="eyebrow">Preise</p>
+<h2>Klare Preise, keine versteckten Kosten</h2>
+<p class="price-line"><strong>30 Euro</strong> <span>pro 90 Minuten, Klasse 7 bis 10</span></p>
+<p class="narrow">Oberstufe und Abitur auf Anfrage. Keine Anmeldegebühr. Keine Verträge.</p>
+</div>
+</section>
+
+<section id="ueber-mich" class="reveal">
+<div class="wrap">
+<p class="eyebrow">Über mich</p>
+<h2>Mein Weg zu Mathe</h2>
+<div class="narrow">
+<p>Ich bin Farid, 30 Jahre alt, aus Rödermark. In der Schule war ich oft verträumt und unkonzentriert.</p>
+<p>Ich habe selbst ADHS und weiß, wie es sich anfühlt, wenn Konzentration schwer fällt. Deshalb arbeite ich in klaren Schritten, mit Pausen und ohne Druck.</p>
+<p>Ich habe mir eigene Methoden gebaut, um dranzubleiben. Kurze Einheiten, klare Schritte, Fehler als Hinweis statt als Urteil. Damit habe ich mein Abitur mit Mathe und Physik als Leistungskursen geschafft. Danach habe ich Nanostrukturtechnik und Elektrotechnik studiert.</p>
+<p>Seit 2019 arbeite ich als Tutor bei der Schülerhilfe in Rödermark. Das Zwischenzeugnis dort bescheinigt mir sehr gute Leistungen.</p>
+<p>Ich verspreche keine Wunder und keine Diagnose. Ich verspreche Geduld, ein ruhiges Tempo und klare Erklärungen.</p>
+</div>
+</div>
+</section>
+
+<section id="faq" class="reveal">
+<div class="wrap">
+<p class="eyebrow">Fragen</p>
+<h2>Häufige Fragen</h2>
+<div class="faq-list">
+<details>
+<summary>Warum 90 Minuten und nicht 45 Minuten?</summary>
+<p>In 90 Minuten kommen wir wirklich in ein Thema rein. Wir rechnen, wir sprechen über Fehler und wir üben, bis es sitzt.</p>
+</details>
+<details>
+<summary>Gibt es Verträge oder Mindestlaufzeiten?</summary>
+<p>Nein. Du buchst Stunde für Stunde. Es gibt keine Anmeldegebühr und keinen Vertrag.</p>
+</details>
+<details>
+<summary>Wie läuft der Unterricht online?</summary>
+<p>Wir treffen uns per Video. Du teilst deinen Bildschirm oder wir arbeiten auf einem gemeinsamen Notizblatt.</p>
+</details>
+<details>
+<summary>Wie läuft das Kennenlernen in 15 Minuten?</summary>
+<p>Wir sprechen kurz über Mathe, über Ziele und über offene Fragen. Danach entscheidest du in Ruhe, ob wir weitermachen.</p>
+</details>
+<details>
+<summary>Für welche Klassen ist die Nachhilfe?</summary>
+<p>Für Klasse 7 bis 13 und für das Abitur. Mittelstufe, Oberstufe und gezielte Abiturvorbereitung, vor Ort in Rödermark und online.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section id="kontakt" class="reveal">
+<div class="wrap contact-grid">
+<div class="contact-lines">
+<p class="eyebrow">Kontakt</p>
+<h2>Kennenlernen anfragen</h2>
+<p>Schreib mir kurz, in welcher Klasse du bist und wobei Mathe gerade hakt. Ich melde mich in der Regel am selben Tag.</p>
+<p><strong>WhatsApp:</strong> <a href="https://wa.me/491627115737">01627115737</a></p>
+<p><strong>Mail:</strong> <a href="mailto:farid231111@googlemail.com">farid231111@googlemail.com</a></p>
+<p><strong>Adresse:</strong> Talstraße 31, 63322 Rödermark</p>
+<p class="note">Lieber schreiben als anrufen. Unbekannte Nummern nehme ich nicht immer direkt an.</p>
+</div>
+<form id="contactForm" novalidate>
+<label for="fName">Name</label>
+<input id="fName" name="name" type="text" autocomplete="name" required>
+<label for="fKlasse">Klasse oder Stufe</label>
+<select id="fKlasse" name="klasse" required>
+<option value="">Bitte wählen</option>
+<option>Klasse 7 bis 10</option>
+<option>Klasse 11 bis 13</option>
+<option>Abitur</option>
+<option>Erwachsene, Auffrischung</option>
+</select>
+<label for="fArt">Vor Ort oder online</label>
+<select id="fArt" name="art">
+<option>Online</option>
+<option>Vor Ort in Rödermark</option>
+<option>Vor Ort in Dietzenbach</option>
+<option>Vor Ort in Offenbach</option>
+</select>
+<label for="fMsg">Wobei hakt es gerade?</label>
+<textarea id="fMsg" name="message" required></textarea>
+<p class="note">Wenn du das Formular abschickst, öffnet sich dein Mailprogramm mit einer fertigen Mail an mich. Es wird nichts im Hintergrund versendet.</p>
+<button class="btn" type="submit">Anfrage per Mail öffnen</button>
+<p class="form-status" id="formStatus" role="status"></p>
+</form>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap foot-grid">
+<div>
+<p><strong>Mathe Nachhilfe Rödermark, Farid Häder</strong></p>
+<p>Talstraße 31, 63322 Rödermark<br>Telefon und WhatsApp: <a href="https://wa.me/491627115737">01627115737</a><br>Mail: <a href="mailto:farid231111@googlemail.com">farid231111@googlemail.com</a></p>
+</div>
+<div>
+<p>Mathe Nachhilfe in Rödermark, Dietzenbach und Offenbach. Vor Ort und online.</p>
+<p><a href="Dokumente/Nachhilfe_Erfolgsguide.pdf">Erfolgsguide als PDF herunterladen, kostenlos</a></p>
+<p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+<p class="small">© 2026 Farid Häder, Rödermark</p>
+</div>
+</div>
+</footer>
+<script src="script.js"></script>
 </body>
 </html>
