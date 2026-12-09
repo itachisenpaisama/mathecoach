@@ -1,4 +1,4 @@
-/* Mathe Nachhilfe Rödermark, v3. Kein Tracking, keine Cookies.
+/* Mathe Nachhilfe Rödermark, v6. Kein Tracking, keine Cookies.
    Das Kontaktformular versendet nichts im Hintergrund. Es öffnet das
    Mailprogramm des Besuchers mit einer fertigen Mail an Farid. */
 
@@ -21,10 +21,12 @@
   });
 })();
 
-/* Sanftes Einblenden beim Scrollen. Leise, 700ms. Ohne Animation
-   bei prefers-reduced-motion (siehe style.css). */
+/* Sanftes Einblenden beim Scrollen, gestaffelt über --d in style.css.
+   Deckt .reveal, .pullup (Wörter im Hero und Über mich Titel) und
+   .card-in (Ablauf Karten) ab. Ohne Animation bei
+   prefers-reduced-motion (siehe style.css). */
 (function () {
-  var items = document.querySelectorAll(".reveal");
+  var items = document.querySelectorAll(".reveal, .pullup, .card-in");
   if (!items.length) return;
   if (!("IntersectionObserver" in window)) {
     items.forEach(function (el) { el.classList.add("in"); });
@@ -39,6 +41,63 @@
     });
   }, { threshold: 0.08 });
   items.forEach(function (el) { io.observe(el); });
+})();
+
+/* Bio Absatz: Zeichen erscheinen beim Scrollen, Deckkraft 0.2 bis 1.
+   Fortschritt 0, wenn die Absatz Oberkante 80 Prozent der Fensterhöhe
+   erreicht, Fortschritt 1, wenn die Unterkante 20 Prozent erreicht.
+   Jedes Zeichen bekommt Fortschritt index geteilt durch Gesamtzahl,
+   Bereich [Fortschritt minus 0.1, Fortschritt plus 0.05]. */
+(function () {
+  var el = document.getElementById("bioScroll");
+  if (!el) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var text = el.textContent;
+  el.textContent = "";
+  el.classList.add("bio-chars");
+  var chars = [];
+  for (var i = 0; i < text.length; i++) {
+    var span = document.createElement("span");
+    span.className = "char";
+    span.textContent = text[i];
+    el.appendChild(span);
+    chars.push(span);
+  }
+  var total = chars.length;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var rect = el.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var progress = (vh * 0.8 - rect.top) / (rect.height + vh * 0.6);
+    if (progress < 0) progress = 0;
+    if (progress > 1) progress = 1;
+    for (var i = 0; i < total; i++) {
+      var cp = i / total;
+      var start = cp - 0.1;
+      var end = cp + 0.05;
+      var opacity = 0.2;
+      if (progress > start) {
+        var f = (progress - start) / (end - start);
+        if (f > 1) f = 1;
+        opacity = 0.2 + 0.8 * f;
+      }
+      chars[i].style.opacity = opacity.toFixed(3);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      if (window.requestAnimationFrame) {
+        window.requestAnimationFrame(update);
+      } else {
+        update();
+      }
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
 })();
 
 /* Kontaktformular: Mailto Fallback. Behauptet nie einen Versand.
@@ -82,6 +141,70 @@
       status.textContent = "Das hat leider nicht geklappt. Schreib mir bitte direkt per WhatsApp oder Mail.";
     });
     */
+  });
+})();
+
+/* FAQ Akkordeon: nur eine Frage gleichzeitig offen. */
+(function () {
+  var list = document.getElementById("faqList");
+  if (!list) return;
+  var items = list.querySelectorAll(".faq-item");
+  function setOpen(item, open) {
+    item.classList.toggle("open", open);
+    var btn = item.querySelector(".faq-q");
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  items.forEach(function (item) {
+    var btn = item.querySelector(".faq-q");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var willOpen = !item.classList.contains("open");
+      items.forEach(function (other) { setOpen(other, false); });
+      setOpen(item, willOpen);
+    });
+  });
+})();
+
+/* FAQ Suche: filtert Fragen nach Frage und Antwort Text. */
+(function () {
+  var input = document.getElementById("faqSearch");
+  var list = document.getElementById("faqList");
+  var empty = document.getElementById("faqEmpty");
+  if (!input || !list) return;
+  input.addEventListener("input", function () {
+    var q = input.value.trim().toLowerCase();
+    var visible = 0;
+    list.querySelectorAll(".faq-item").forEach(function (item) {
+      var text = item.textContent.toLowerCase();
+      var match = !q || text.indexOf(q) !== -1;
+      item.hidden = !match;
+      if (match) {
+        visible++;
+      } else if (item.classList.contains("open")) {
+        item.classList.remove("open");
+        var btn = item.querySelector(".faq-q");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+    });
+    if (empty) empty.hidden = visible !== 0;
+  });
+})();
+
+/* Spotlight Rahmen bei den Preisen: der helle Ring folgt dem Cursor.
+   Setzt --spot-x und --spot-y auf der Karte, die CSS malt den Ring. */
+(function () {
+  var cards = document.querySelectorAll("[data-spotlight]");
+  if (!cards.length) return;
+  cards.forEach(function (card) {
+    card.addEventListener("pointermove", function (e) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty("--spot-x", (e.clientX - rect.left) + "px");
+      card.style.setProperty("--spot-y", (e.clientY - rect.top) + "px");
+    });
+    card.addEventListener("pointerleave", function () {
+      card.style.setProperty("--spot-x", "-9999px");
+      card.style.setProperty("--spot-y", "-9999px");
+    });
   });
 })();
 
