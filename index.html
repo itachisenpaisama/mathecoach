@@ -53,6 +53,7 @@
 <a href="#ueber-mich">Über mich</a>
 <a href="#faq">Fragen</a>
 <a href="#kontakt">Kontakt</a>
+<button class="nav-login" type="button" id="loginBtn">Login</button>
 </nav>
 <a class="btn small" href="#kontakt">Kennenlernen anfragen</a>
 </div>
@@ -202,6 +203,18 @@
 </div>
 </div>
 </footer>
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+<div class="modal-box">
+<button class="modal-close" type="button" id="loginClose" aria-label="Schließen">×</button>
+<h2 id="loginTitle">Login</h2>
+<form id="loginForm">
+<label for="loginPin">PIN</label>
+<input id="loginPin" type="password" inputmode="numeric" autocomplete="off" required>
+<p class="form-status" id="loginError" role="alert"></p>
+<button class="btn" type="submit">Anmelden</button>
+</form>
+</div>
+</div>
 <script src="script.js"></script>
 </body>
 </html>
