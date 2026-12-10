@@ -224,7 +224,7 @@
   var menuBtn = document.getElementById("menuBtn");
   var navLinks = document.getElementById("navLinks");
   if (!openBtn || !modal || !form) return;
-  var PIN_HASH = "1f1373809e1da9ba51fb7ab88e66835ed76ec39d6196984fc6d76bd26ce6e4e3";
+  var PIN_HASH = "6e857327f4143c66bddf083baa349ad84f08ee13ba8a701dffa4f86529631a8c";
   function sha256Hex(text) {
     var buf = crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return buf.then(function (hash) {
