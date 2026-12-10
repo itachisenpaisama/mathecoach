@@ -278,3 +278,79 @@
     });
   });
 })();
+
+/* Bewertungsformular: schickt die Bewertung an das Google Apps
+   Script Backend (Tabelle MatheCoach Bewertungen). Kein Mailversand.
+   Neue Bewertungen landen als pending in der Tabelle, Farid gibt
+   sie in der Verwaltung frei. Freigegebene Bewertungen werden
+   oben im Bewertungen Abschnitt angezeigt. */
+var REVIEW_API = "https://script.google.com/macros/s/AKfycbxAn6mhnvX-UF2ZDvNlTbXNGwgz1M4lXZ_oY_D52lTNqwKTtR8x5dhENYinNXTQF3xeiA/exec";
+(function () {
+  var form = document.getElementById("reviewForm");
+  var list = document.getElementById("approvedReviews");
+  function starsText(n) {
+    var s = "";
+    for (var i = 0; i < 5; i++) s += i < n ? "★" : "☆";
+    return s;
+  }
+  function renderApproved(items) {
+    if (!list) return;
+    list.innerHTML = "";
+    items.forEach(function (r) {
+      var div = document.createElement("div");
+      div.className = "review-item";
+      var head = document.createElement("div");
+      head.className = "review-head";
+      var name = document.createElement("span");
+      name.className = "review-name";
+      name.textContent = r.name || "";
+      var stars = document.createElement("span");
+      stars.className = "review-stars";
+      stars.textContent = starsText(parseInt(r.stars, 10) || 0);
+      head.appendChild(name);
+      head.appendChild(stars);
+      var text = document.createElement("p");
+      text.textContent = r.text || "";
+      var date = document.createElement("p");
+      date.className = "review-date";
+      date.textContent = r.date || "";
+      div.appendChild(head);
+      div.appendChild(text);
+      div.appendChild(date);
+      list.appendChild(div);
+    });
+  }
+  fetch(REVIEW_API + "?action=approved")
+    .then(function (res) { return res.json(); })
+    .then(function (data) { if (data && data.ok) renderApproved(data.reviews || []); })
+    .catch(function () {});
+  if (!form) return;
+  var status = document.getElementById("reviewStatus");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("rName").value.trim();
+    var stars = document.getElementById("rStars").value;
+    var text = document.getElementById("rText").value.trim();
+    if (!name || !stars || !text) {
+      status.textContent = "Bitte Name, Sterne und deine Bewertung ausfüllen.";
+      return;
+    }
+    status.textContent = "Wird gesendet ...";
+    fetch(REVIEW_API, {
+      method: "POST",
+      body: new URLSearchParams({ action: "submit", name: name, stars: parseInt(stars, 10) || 0, text: text })
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data && data.ok) {
+          form.reset();
+          status.textContent = "Danke! Deine Bewertung ist gespeichert.";
+        } else {
+          status.textContent = "Das hat leider nicht geklappt. Schreib mir bitte direkt per WhatsApp oder Mail.";
+        }
+      })
+      .catch(function () {
+        status.textContent = "Das hat leider nicht geklappt. Schreib mir bitte direkt per WhatsApp oder Mail.";
+      });
+  });
+})();

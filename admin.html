@@ -6,6 +6,32 @@
 <title>Verwaltung | Mathe Nachhilfe Rödermark</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="style.css">
+<style>
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+.admin-tab { background: var(--row); color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 0.95rem; cursor: pointer; }
+.admin-tab.active { background: var(--cream); color: #000; border-color: var(--cream); font-weight: 600; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+.kpi { background: var(--row); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.kpi .kpi-label { color: var(--gray); font-size: 0.85rem; margin-bottom: 6px; }
+.kpi .kpi-value { color: var(--cream); font-size: 1.4rem; font-weight: 600; }
+.admin-form { background: var(--row); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin: 16px 0; text-align: left; }
+.admin-form label { display: block; color: var(--ink-soft); font-size: 0.9rem; margin: 12px 0 4px; }
+.admin-form input, .admin-form select, .admin-form textarea { width: 100%; background: var(--surface-2); color: var(--ink); border: 1px solid var(--input-border); border-radius: 8px; padding: 10px 12px; font: inherit; }
+.admin-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.admin-form .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.crm-item { background: var(--row); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; text-align: left; }
+.crm-item .crm-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.crm-item .crm-name { color: var(--cream); font-weight: 600; }
+.crm-item .crm-sub { color: var(--gray); font-size: 0.9rem; }
+.crm-item .crm-amount { color: var(--cream); font-weight: 600; }
+.crm-item .crm-actions { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { display: inline-block; background: var(--glass-strong); color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 0.85rem; }
+.badge.paid { background: #14532d; color: #bbf7d0; border-color: #14532d; }
+.badge.open { background: #713f12; color: #fde68a; border-color: #713f12; }
+.month-nav { display: flex; align-items: center; gap: 12px; margin: 8px 0 16px; }
+.month-nav .month-label { color: var(--cream); font-weight: 600; min-width: 140px; text-align: center; }
+.stars-pick { color: var(--cream); letter-spacing: 2px; }
+</style>
 </head>
 <body>
 <main>
@@ -13,7 +39,7 @@
 <div class="wrap narrow">
 <p class="eyebrow">Nur für Farid</p>
 <h1>Verwaltung</h1>
-<p>Diese Seite ist nirgends verlinkt. Daten bleiben auf diesem Gerät. Es gibt keinen Cloud Abgleich.</p>
+<p>Bewertungen, Schüler, Unterricht und Fahrten liegen in deiner Google Tabelle und sind auf allen Geräten abrufbar. Notizen bleiben nur auf diesem Gerät.</p>
 <div id="loginBox">
 <form id="loginForm">
 <label for="pinInput">PIN</label>
@@ -23,6 +49,128 @@
 </form>
 </div>
 <div id="adminBox" hidden>
+<nav class="admin-tabs" id="adminTabs">
+<button type="button" data-tab="overview" class="admin-tab active">Übersicht</button>
+<button type="button" data-tab="students" class="admin-tab">Schüler</button>
+<button type="button" data-tab="sessions" class="admin-tab">Unterricht</button>
+<button type="button" data-tab="trips" class="admin-tab">Fahrten</button>
+<button type="button" data-tab="reviews" class="admin-tab">Bewertungen</button>
+<button type="button" data-tab="notes" class="admin-tab">Notizen</button>
+</nav>
+
+<section id="tab-overview">
+<div class="month-nav">
+<button class="btn small ghost" type="button" id="monthPrev">←</button>
+<span class="month-label" id="monthLabel"></span>
+<button class="btn small ghost" type="button" id="monthNext">→</button>
+</div>
+<div class="kpi-grid" id="kpiGrid"></div>
+<h2>Offene Beträge</h2>
+<p class="note" id="openEmpty">Keine offenen Beträge in diesem Monat.</p>
+<div id="openList"></div>
+</section>
+
+<section id="tab-students" hidden>
+<h2>Schüler</h2>
+<p class="note" id="studentsEmpty">Noch keine Schüler angelegt.</p>
+<div id="studentList"></div>
+<form id="studentForm" class="admin-form">
+<h3 id="studentFormTitle">Neuer Schüler</h3>
+<input type="hidden" id="sId">
+<label for="sName">Name *</label>
+<input id="sName" required>
+<div class="form-row">
+<div><label for="sGrade">Klasse</label><input id="sGrade" placeholder="z.B. 9"></div>
+<div><label for="sSchool">Schule</label><input id="sSchool"></div>
+</div>
+<label for="sParent">Elternteil</label>
+<input id="sParent">
+<div class="form-row">
+<div><label for="sPhone">Telefon</label><input id="sPhone" type="tel"></div>
+<div><label for="sEmail">E-Mail</label><input id="sEmail" type="email"></div>
+</div>
+<label for="sAddress">Adresse</label>
+<input id="sAddress" placeholder="Straße, Ort">
+<div class="form-row-3">
+<div><label for="sRate">Preis € / 90 Min</label><input id="sRate" type="number" min="0" step="1" value="30"></div>
+<div><label for="sDistance">Strecke einfach (km)</label><input id="sDistance" type="number" min="0" step="0.1" value="0"></div>
+<div><label for="sLocation">Ort</label><select id="sLocation"><option value="home">Beim Schüler</option><option value="office">Bei mir</option><option value="online">Online</option></select></div>
+</div>
+<label for="sSubject">Fach</label>
+<input id="sSubject" value="Mathe">
+<label for="sNotes">Notizen</label>
+<textarea id="sNotes" rows="3"></textarea>
+<label><input type="checkbox" id="sActive" checked style="width:auto"> Aktiv</label>
+<p><button class="btn" type="submit">Schüler speichern</button>
+<button class="btn ghost" type="button" id="studentReset">Neuer Schüler</button></p>
+<p class="form-status" id="studentStatus" role="status"></p>
+</form>
+<div id="studentDetail" hidden>
+<h3 id="detailName"></h3>
+<p class="crm-sub" id="detailInfo"></p>
+<h3>Wissensstand</h3>
+<p class="note">Level 1 bis 5, je Thema. 1 heißt Grundlagen fehlen, 5 heißt sicher.</p>
+<div id="knowledgeList"></div>
+<form id="knowledgeForm" class="admin-form">
+<div class="form-row">
+<div><label for="kTopic">Thema</label><input id="kTopic" required placeholder="z.B. Bruchrechnen"></div>
+<div><label for="kLevel">Level</label><select id="kLevel"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></div>
+</div>
+<p><button class="btn" type="submit">Thema speichern</button></p>
+</form>
+<h3>Stunden dieses Schülers</h3>
+<div id="detailSessions"></div>
+</div>
+</section>
+
+<section id="tab-sessions" hidden>
+<h2>Unterricht</h2>
+<form id="sessionForm" class="admin-form">
+<h3>Neue Stunde</h3>
+<input type="hidden" id="seId">
+<label for="seStudent">Schüler *</label>
+<select id="seStudent" required></select>
+<div class="form-row-3">
+<div><label for="seDate">Datum *</label><input id="seDate" type="date" required></div>
+<div><label for="seTime">Uhrzeit</label><input id="seTime" type="time" value="16:00"></div>
+<div><label for="seDuration">Dauer (Min)</label><input id="seDuration" type="number" min="15" step="15" value="90"></div>
+</div>
+<div class="form-row">
+<div><label for="seSubject">Fach</label><input id="seSubject" value="Mathe"></div>
+<div><label for="seTopics">Themen</label><input id="seTopics" placeholder="z.B. Bruchrechnen"></div>
+</div>
+<div class="form-row-3">
+<div><label for="seLocation">Ort</label><select id="seLocation"><option value="home">Beim Schüler</option><option value="office">Bei mir</option><option value="online">Online</option></select></div>
+<div><label for="seFee">Stundenpreis €</label><input id="seFee" type="number" min="0" step="0.5" value="30"></div>
+<div><label for="seTravel">Fahrtkosten €</label><input id="seTravel" type="number" min="0" step="0.1" value="0"></div>
+</div>
+<label for="seNotes">Notizen</label>
+<textarea id="seNotes" rows="2"></textarea>
+<p><button class="btn" type="submit">Stunde speichern</button>
+<button class="btn ghost" type="button" id="sessionReset">Neue Stunde</button></p>
+<p class="form-status" id="sessionStatus" role="status"></p>
+</form>
+<p class="note" id="sessionsEmpty">Keine Stunden in diesem Monat.</p>
+<div id="sessionList"></div>
+</section>
+
+<section id="tab-trips" hidden>
+<h2>Fahrten</h2>
+<p class="note">Fahrten kommen aus der Travelcalc. Hier kannst du sie nur ansehen und löschen.</p>
+<p class="note" id="tripsEmpty">Keine Fahrten in diesem Monat.</p>
+<div id="tripList"></div>
+</section>
+
+<section id="tab-reviews" hidden>
+<h2>Neue Bewertungen</h2>
+<p class="note" id="pendingEmpty">Keine neuen Bewertungen.</p>
+<ul class="plain-list" id="pendingReviewList"></ul>
+<h2>Freigegebene Bewertungen</h2>
+<p class="note" id="approvedEmpty">Keine freigegebenen Bewertungen.</p>
+<ul class="plain-list" id="approvedReviewList"></ul>
+</section>
+
+<section id="tab-notes" hidden>
 <p><strong>Angemeldet.</strong> Hier stehen nur Notizen, die du auf diesem Gerät speicherst.</p>
 <form id="noteForm">
 <label for="noteInput">Neue Notiz</label>
@@ -30,6 +178,8 @@
 <button class="btn" type="submit">Notiz speichern</button>
 </form>
 <ul class="plain-list" id="noteList" style="margin-top:24px"></ul>
+</section>
+
 <p><button class="btn ghost" type="button" id="logoutBtn">Abmelden</button></p>
 <p class="note">Anfragen aus dem Kontaktformular kommen per Mail an. Sie stehen nicht automatisch hier.</p>
 </div>
@@ -75,6 +225,470 @@ function loadNotes() {
     noteList.appendChild(li);
   });
 }
+var REVIEW_API = "https://script.google.com/macros/s/AKfycbxAn6mhnvX-UF2ZDvNlTbXNGwgz1M4lXZ_oY_D52lTNqwKTtR8x5dhENYinNXTQF3xeiA/exec";
+var ADMIN_KEY = "81aeb0ed1c459537e7f4a2148050b726b51e38d10e5984e6efd1454c968335c1";
+function starsText(n) {
+  var s = "";
+  for (var i = 0; i < 5; i++) s += i < n ? "★" : "☆";
+  return s;
+}
+function reviewItem(r, buttons) {
+  var li = document.createElement("li");
+  var head = document.createElement("div");
+  head.textContent = (r.name || "") + "  " + starsText(r.stars || 0) + (r.date ? "  (" + r.date + ")" : "");
+  var text = document.createElement("div");
+  text.textContent = r.text || "";
+  li.appendChild(head);
+  li.appendChild(text);
+  buttons.forEach(function (b) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = b.label;
+    btn.className = "btn small ghost";
+    btn.style.marginLeft = "12px";
+    btn.addEventListener("click", b.onClick);
+    li.appendChild(btn);
+  });
+  return li;
+}
+function postReview(action, row) {
+  return fetch(REVIEW_API, {
+    method: "POST",
+    body: new URLSearchParams({ action: action, row: row, key: ADMIN_KEY })
+  }).then(function (res) { return res.json(); });
+}
+function loadReviews() {
+  var pendingList = document.getElementById("pendingReviewList");
+  var approvedList = document.getElementById("approvedReviewList");
+  fetch(REVIEW_API + "?action=all&key=" + encodeURIComponent(ADMIN_KEY))
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      var all = (data && data.ok) ? (data.reviews || []) : [];
+      var pending = all.filter(function (r) { return r.status !== "approved"; });
+      var approved = all.filter(function (r) { return r.status === "approved"; });
+      document.getElementById("pendingEmpty").hidden = pending.length !== 0;
+      document.getElementById("approvedEmpty").hidden = approved.length !== 0;
+      pendingList.innerHTML = "";
+      pending.forEach(function (r) {
+        pendingList.appendChild(reviewItem(r, [
+          { label: "Freigeben", onClick: function () { postReview("approve", r.row).then(loadReviews); } },
+          { label: "Löschen", onClick: function () { postReview("delete", r.row).then(loadReviews); } }
+        ]));
+      });
+      approvedList.innerHTML = "";
+      approved.forEach(function (r) {
+        approvedList.appendChild(reviewItem(r, [
+          { label: "Löschen", onClick: function () { postReview("delete", r.row).then(loadReviews); } }
+        ]));
+      });
+    })
+    .catch(function () {
+      document.getElementById("pendingEmpty").textContent = "Bewertungen konnten nicht geladen werden.";
+    });
+}
+/* CRM: Schüler, Unterricht, Fahrten, Übersicht. Daten liegen in der
+   Google Tabelle und werden über dieselbe Web App gelesen und geschrieben. */
+var CRM = { students: [], sessions: [], trips: [], summary: null, month: "", detailStudent: null, detailKnowledge: [] };
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined && text !== null) n.textContent = text;
+  return n;
+}
+function fmtEUR(n) {
+  n = parseFloat(n) || 0;
+  return (Math.round(n * 100) / 100).toFixed(2).replace(".", ",") + " €";
+}
+function fmtDateDE(iso) {
+  var s = String(iso || "");
+  var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return m[3] + "." + m[2] + "." + m[1];
+  return s;
+}
+function fmtTimeHM(v) {
+  var s = String(v || "");
+  var m = s.match(/T(\d{2}:\d{2})/);
+  if (m) return m[1];
+  return s;
+}
+function currentMonth() {
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+}
+function monthLabel(ym) {
+  var parts = String(ym).split("-");
+  var names = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  var idx = parseInt(parts[1], 10) - 1;
+  return (names[idx] || "") + " " + parts[0];
+}
+function shiftMonth(ym, delta) {
+  var parts = String(ym).split("-");
+  var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1 + delta, 1);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+}
+function crmGet(action, extra) {
+  var q = "?action=" + encodeURIComponent(action) + "&key=" + encodeURIComponent(ADMIN_KEY);
+  if (extra) {
+    Object.keys(extra).forEach(function (k) {
+      if (extra[k] !== undefined && extra[k] !== null && extra[k] !== "") q += "&" + encodeURIComponent(k) + "=" + encodeURIComponent(extra[k]);
+    });
+  }
+  return fetch(REVIEW_API + q).then(function (res) { return res.json(); });
+}
+function crmPost(params) {
+  params.key = ADMIN_KEY;
+  return fetch(REVIEW_API, { method: "POST", body: new URLSearchParams(params) })
+    .then(function (res) { return res.json(); });
+}
+function loadCRM() {
+  CRM.month = CRM.month || currentMonth();
+  $("monthLabel").textContent = monthLabel(CRM.month);
+  return Promise.all([
+    crmGet("students"),
+    crmGet("sessions", { month: CRM.month }),
+    crmGet("trips", { month: CRM.month }),
+    crmGet("summary", { month: CRM.month })
+  ]).then(function (results) {
+    CRM.students = (results[0] && results[0].ok) ? (results[0].students || []) : [];
+    CRM.sessions = (results[1] && results[1].ok) ? (results[1].sessions || []) : [];
+    CRM.trips = (results[2] && results[2].ok) ? (results[2].trips || []) : [];
+    CRM.summary = (results[3] && results[3].ok) ? results[3].summary : null;
+    renderOverview();
+    renderStudents();
+    renderSessions();
+    renderTrips();
+    fillStudentSelect();
+  }).catch(function () {
+    $("openEmpty").textContent = "CRM Daten konnten nicht geladen werden.";
+  });
+}
+function showTab(name) {
+  var tabs = ["overview", "students", "sessions", "trips", "reviews", "notes"];
+  tabs.forEach(function (t) {
+    $("tab-" + t).hidden = t !== name;
+  });
+  var btns = document.querySelectorAll("#adminTabs .admin-tab");
+  btns.forEach(function (b) {
+    b.classList.toggle("active", b.getAttribute("data-tab") === name);
+  });
+}
+document.getElementById("adminTabs").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-tab]");
+  if (b) showTab(b.getAttribute("data-tab"));
+});
+$("monthPrev").addEventListener("click", function () { CRM.month = shiftMonth(CRM.month, -1); loadCRM(); });
+$("monthNext").addEventListener("click", function () { CRM.month = shiftMonth(CRM.month, 1); loadCRM(); });
+function renderOverview() {
+  var grid = $("kpiGrid");
+  grid.innerHTML = "";
+  var s = CRM.summary || {};
+  var kpis = [
+    ["Einnahmen", fmtEUR(s.revenue)],
+    ["Bezahlt", fmtEUR(s.paid)],
+    ["Offen", fmtEUR(s.open)],
+    ["Stunden", s.sessions || 0],
+    ["Zeit", (s.hours || 0) + " Std"],
+    ["Fahrten", s.trips || 0],
+    ["Kilometer", (s.km || 0) + " km"],
+    ["Fahrtkosten", fmtEUR(s.travelCost)],
+    ["Aktive Schüler", s.activeStudents || 0]
+  ];
+  kpis.forEach(function (k) {
+    var div = el("div", "kpi");
+    div.appendChild(el("div", "kpi-label", k[0]));
+    div.appendChild(el("div", "kpi-value", String(k[1])));
+    grid.appendChild(div);
+  });
+  var open = CRM.sessions.filter(function (x) { return String(x.status) !== "paid"; });
+  open.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+  $("openEmpty").hidden = open.length !== 0;
+  var list = $("openList");
+  list.innerHTML = "";
+  open.forEach(function (x) {
+    list.appendChild(sessionItem(x, true));
+  });
+}
+function statusBadge(status) {
+  var b = el("span", "badge " + (String(status) === "paid" ? "paid" : "open"));
+  b.textContent = status === "paid" ? "Bezahlt" : status === "completed" ? "Erledigt" : "Geplant";
+  return b;
+}
+function sessionItem(x, showPaidButton) {
+  var div = el("div", "crm-item");
+  var head = el("div", "crm-head");
+  head.appendChild(el("span", "crm-name", (x.studentName || "") + " · " + fmtDateDE(x.date) + (x.time ? " " + fmtTimeHM(x.time) : "")));
+  head.appendChild(el("span", "crm-amount", fmtEUR(x.totalAmount)));
+  div.appendChild(head);
+  var sub = (x.durationMinutes || 0) + " Min · " + (x.topics || x.subject || "");
+  sub += " · " + fmtEUR(x.sessionFee) + " + " + fmtEUR(x.travelCost) + " Fahrt";
+  div.appendChild(el("div", "crm-sub", sub));
+  var actions = el("div", "crm-actions");
+  actions.appendChild(statusBadge(x.status));
+  if (String(x.status) === "planned") {
+    actions.appendChild(crmBtn("Erledigt", function () { setStatus(x.id, "completed"); }));
+  }
+  if (String(x.status) !== "paid" && showPaidButton !== false) {
+    actions.appendChild(crmBtn("Als bezahlt markieren", function () { setStatus(x.id, "paid"); }));
+  }
+  actions.appendChild(crmBtn("Bearbeiten", function () { editSession(x); }));
+  actions.appendChild(crmBtn("Löschen", function () {
+    if (confirm("Stunde wirklich löschen?")) crmPost({ action: "deleteSession", id: x.id }).then(loadCRM);
+  }));
+  div.appendChild(actions);
+  return div;
+}
+function crmBtn(label, onClick) {
+  var b = el("button", "btn small ghost", label);
+  b.type = "button";
+  b.addEventListener("click", onClick);
+  return b;
+}
+function setStatus(id, status) {
+  crmPost({ action: "setSessionStatus", id: id, status: status }).then(loadCRM);
+}
+function renderStudents() {
+  var list = $("studentList");
+  list.innerHTML = "";
+  var students = CRM.students.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+  $("studentsEmpty").hidden = students.length !== 0;
+  students.forEach(function (s) {
+    var div = el("div", "crm-item");
+    var head = el("div", "crm-head");
+    head.appendChild(el("span", "crm-name", s.name + (String(s.active) === "true" ? "" : " (pausiert)")));
+    head.appendChild(el("span", "crm-amount", fmtEUR(s.rate) + " / 90 Min"));
+    div.appendChild(head);
+    var sub = [s.grade ? ("Klasse " + s.grade) : "", s.school || "", s.address || "", (parseFloat(s.distanceKm) || 0) + " km"].filter(Boolean).join(" · ");
+    div.appendChild(el("div", "crm-sub", sub));
+    var actions = el("div", "crm-actions");
+    actions.appendChild(crmBtn("Ansehen", function () { showStudentDetail(s); }));
+    actions.appendChild(crmBtn("Bearbeiten", function () { fillStudentForm(s); }));
+    actions.appendChild(crmBtn("Löschen", function () {
+      if (confirm("Schüler wirklich löschen? Stunden und Wissensstand bleiben in der Tabelle, sind dann aber ohne Schüler.")) crmPost({ action: "deleteStudent", id: s.id }).then(loadCRM);
+    }));
+    div.appendChild(actions);
+    list.appendChild(div);
+  });
+}
+function fillStudentForm(s) {
+  $("studentFormTitle").textContent = s ? "Schüler bearbeiten" : "Neuer Schüler";
+  $("sId").value = s ? s.id : "";
+  $("sName").value = s ? s.name : "";
+  $("sGrade").value = s ? (s.grade || "") : "";
+  $("sSchool").value = s ? (s.school || "") : "";
+  $("sParent").value = s ? (s.parentName || "") : "";
+  $("sPhone").value = s ? (s.phone || "") : "";
+  $("sEmail").value = s ? (s.email || "") : "";
+  $("sAddress").value = s ? (s.address || "") : "";
+  $("sRate").value = s ? (s.rate || 30) : 30;
+  $("sDistance").value = s ? (s.distanceKm || 0) : 0;
+  $("sLocation").value = s ? (s.preferredLocation || "home") : "home";
+  $("sSubject").value = s ? (s.subject || "Mathe") : "Mathe";
+  $("sNotes").value = s ? (s.notes || "") : "";
+  $("sActive").checked = s ? String(s.active) === "true" : true;
+  $("studentStatus").textContent = "";
+  document.getElementById("studentForm").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("studentReset").addEventListener("click", function () { fillStudentForm(null); });
+$("studentForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = $("sName").value.trim();
+  if (!name) { $("studentStatus").textContent = "Bitte einen Namen eingeben."; return; }
+  $("studentStatus").textContent = "Wird gespeichert ...";
+  crmPost({
+    action: "saveStudent",
+    id: $("sId").value,
+    name: name,
+    grade: $("sGrade").value.trim(),
+    school: $("sSchool").value.trim(),
+    parentName: $("sParent").value.trim(),
+    phone: $("sPhone").value.trim(),
+    email: $("sEmail").value.trim(),
+    address: $("sAddress").value.trim(),
+    rate: $("sRate").value,
+    distanceKm: $("sDistance").value,
+    preferredLocation: $("sLocation").value,
+    subject: $("sSubject").value.trim(),
+    notes: $("sNotes").value.trim(),
+    active: $("sActive").checked ? "true" : "false"
+  }).then(function (data) {
+    if (data && data.ok) {
+      $("studentStatus").textContent = "Gespeichert.";
+      fillStudentForm(null);
+      loadCRM();
+    } else {
+      $("studentStatus").textContent = "Das hat leider nicht geklappt.";
+    }
+  }).catch(function () {
+    $("studentStatus").textContent = "Das hat leider nicht geklappt.";
+  });
+});
+function showStudentDetail(s) {
+  CRM.detailStudent = s;
+  $("studentDetail").hidden = false;
+  $("detailName").textContent = s.name;
+  var info = [s.grade ? ("Klasse " + s.grade) : "", s.school || "", s.address || "", s.phone || "", s.email || ""].filter(Boolean).join(" · ");
+  $("detailInfo").textContent = info;
+  crmGet("knowledge", { studentId: s.id }).then(function (data) {
+    CRM.detailKnowledge = (data && data.ok) ? (data.knowledge || []) : [];
+    renderKnowledge();
+  });
+  var list = $("detailSessions");
+  list.innerHTML = "";
+  var mine = CRM.sessions.filter(function (x) { return String(x.studentId) === String(s.id); });
+  mine.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+  if (!mine.length) list.appendChild(el("p", "note", "Noch keine Stunden in diesem Monat."));
+  mine.forEach(function (x) { list.appendChild(sessionItem(x, true)); });
+  document.getElementById("studentDetail").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function renderKnowledge() {
+  var list = $("knowledgeList");
+  list.innerHTML = "";
+  var items = CRM.detailKnowledge.slice().sort(function (a, b) { return String(a.topic).localeCompare(String(b.topic)); });
+  if (!items.length) list.appendChild(el("p", "note", "Noch keine Themen eingetragen."));
+  items.forEach(function (k) {
+    var div = el("div", "crm-item");
+    var head = el("div", "crm-head");
+    head.appendChild(el("span", "crm-name", k.topic));
+    head.appendChild(el("span", "stars-pick", starsText(parseInt(k.level, 10) || 0)));
+    div.appendChild(head);
+    var actions = el("div", "crm-actions");
+    actions.appendChild(crmBtn("Löschen", function () {
+      crmPost({ action: "deleteKnowledge", studentId: CRM.detailStudent.id, topic: k.topic })
+        .then(function () { showStudentDetail(CRM.detailStudent); });
+    }));
+    div.appendChild(actions);
+    list.appendChild(div);
+  });
+}
+$("knowledgeForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (!CRM.detailStudent) return;
+  var topic = $("kTopic").value.trim();
+  if (!topic) return;
+  crmPost({ action: "setKnowledge", studentId: CRM.detailStudent.id, topic: topic, level: $("kLevel").value })
+    .then(function () {
+      $("kTopic").value = "";
+      showStudentDetail(CRM.detailStudent);
+    });
+});
+function fillStudentSelect() {
+  var sel = $("seStudent");
+  var current = sel.value;
+  sel.innerHTML = "";
+  var active = CRM.students.filter(function (s) { return String(s.active) === "true"; });
+  active.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+  active.forEach(function (s) {
+    var opt = document.createElement("option");
+    opt.value = s.id;
+    opt.textContent = s.name;
+    sel.appendChild(opt);
+  });
+  if (current) sel.value = current;
+  if (sel.value) applyStudentDefaults();
+}
+function applyStudentDefaults() {
+  var s = CRM.students.find(function (x) { return String(x.id) === String($("seStudent").value); });
+  if (!s) return;
+  $("seFee").value = s.rate || 30;
+  $("seLocation").value = s.preferredLocation || "home";
+}
+$("seStudent").addEventListener("change", applyStudentDefaults);
+$("sessionReset").addEventListener("click", function () { editSession(null); });
+function editSession(x) {
+  $("seId").value = x ? x.id : "";
+  if (x) {
+    $("seStudent").value = x.studentId;
+    $("seDate").value = String(x.date || "").slice(0, 10);
+    $("seTime").value = fmtTimeHM(x.time) || "16:00";
+    $("seDuration").value = x.durationMinutes || 90;
+    $("seSubject").value = x.subject || "Mathe";
+    $("seTopics").value = x.topics || "";
+    $("seLocation").value = x.locationType || "home";
+    $("seFee").value = x.sessionFee || 0;
+    $("seTravel").value = x.travelCost || 0;
+    $("seNotes").value = x.notes || "";
+  } else {
+    $("seDate").value = new Date().toISOString().slice(0, 10);
+    $("seTime").value = "16:00";
+    $("seDuration").value = 90;
+    $("seSubject").value = "Mathe";
+    $("seTopics").value = "";
+    $("seFee").value = 30;
+    $("seTravel").value = 0;
+    $("seNotes").value = "";
+    applyStudentDefaults();
+  }
+  $("sessionStatus").textContent = "";
+  showTab("sessions");
+  document.getElementById("sessionForm").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("sessionForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var studentId = $("seStudent").value;
+  var date = $("seDate").value;
+  if (!studentId || !date) { $("sessionStatus").textContent = "Bitte Schüler und Datum wählen."; return; }
+  var s = CRM.students.find(function (x) { return String(x.id) === String(studentId); });
+  $("sessionStatus").textContent = "Wird gespeichert ...";
+  crmPost({
+    action: "saveSession",
+    id: $("seId").value,
+    studentId: studentId,
+    studentName: s ? s.name : "",
+    date: date,
+    time: $("seTime").value,
+    durationMinutes: $("seDuration").value,
+    subject: $("seSubject").value.trim(),
+    topics: $("seTopics").value.trim(),
+    locationType: $("seLocation").value,
+    address: s ? (s.address || "") : "",
+    travelDistanceKm: s ? (s.distanceKm || 0) : 0,
+    travelCost: $("seTravel").value,
+    sessionFee: $("seFee").value,
+    status: "planned",
+    notes: $("seNotes").value.trim()
+  }).then(function (data) {
+    if (data && data.ok) {
+      $("sessionStatus").textContent = "Gespeichert.";
+      editSession(null);
+      loadCRM();
+    } else {
+      $("sessionStatus").textContent = "Das hat leider nicht geklappt.";
+    }
+  }).catch(function () {
+    $("sessionStatus").textContent = "Das hat leider nicht geklappt.";
+  });
+});
+function renderSessions() {
+  var list = $("sessionList");
+  list.innerHTML = "";
+  var items = CRM.sessions.slice().sort(function (a, b) {
+    return (String(b.date) + " " + String(b.time || "")).localeCompare(String(a.date) + " " + String(a.time || ""));
+  });
+  $("sessionsEmpty").hidden = items.length !== 0;
+  items.forEach(function (x) { list.appendChild(sessionItem(x, true)); });
+}
+function renderTrips() {
+  var list = $("tripList");
+  list.innerHTML = "";
+  var items = CRM.trips.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+  $("tripsEmpty").hidden = items.length !== 0;
+  items.forEach(function (t) {
+    var div = el("div", "crm-item");
+    var head = el("div", "crm-head");
+    head.appendChild(el("span", "crm-name", (t.studentName || "") + " · " + fmtDateDE(t.date)));
+    head.appendChild(el("span", "crm-amount", fmtEUR(t.totalCost)));
+    div.appendChild(head);
+    var sub = (t.purpose || "") + " · " + (t.distanceKm || 0) + " km" + (String(t.isRoundTrip) === "true" ? " (Hin und Rück)" : "") + " · " + (t.origin || "") + " → " + (t.destination || "");
+    div.appendChild(el("div", "crm-sub", sub));
+    var actions = el("div", "crm-actions");
+    actions.appendChild(crmBtn("Löschen", function () {
+      if (confirm("Fahrt wirklich löschen?")) crmPost({ action: "deleteTrip", id: t.id }).then(loadCRM);
+    }));
+    div.appendChild(actions);
+    list.appendChild(div);
+  });
+}
 loginForm.addEventListener("submit", function (e) {
   e.preventDefault();
   var pin = document.getElementById("pinInput").value.trim();
@@ -88,6 +702,8 @@ loginForm.addEventListener("submit", function (e) {
       loginBox.hidden = true;
       adminBox.hidden = false;
       loadNotes();
+      loadReviews();
+      loadCRM();
     } else {
       loginStatus.textContent = "PIN falsch. Bitte erneut versuchen.";
     }
@@ -116,6 +732,8 @@ try {
     loginBox.hidden = true;
     adminBox.hidden = false;
     loadNotes();
+    loadReviews();
+    loadCRM();
   }
 } catch (e) {}
 </script>
